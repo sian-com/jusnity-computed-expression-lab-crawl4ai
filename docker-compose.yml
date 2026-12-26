@@ -1,0 +1,17 @@
+name: jusnity-computed-expression-lab
+
+services:
+  api:
+    build: ./app
+    environment:
+      # どちらも教材用の架空の値。検査では、起動した側の環境変数で別の値に差し替える。
+      API_TOKEN: ${LAB_API_TOKEN-demo-desk-token-0001}
+      DEMO_SECRET: ${LAB_DEMO_SECRET-LAB-DEMO-SEED-NOT-REAL-0001}
+    ports:
+      - "127.0.0.1:${LAB_PORT:-51120}:8000"
+    init: true
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    pids_limit: 64
